@@ -268,16 +268,17 @@ let sujoP=true,tP=0;const mP=malha();const VAOS=[];
 function portas(h){const sv=buf;buf=[];const y=v=>Math.min(v,h);
  for(const[a,b,t]of FOL.filter(q=>dist(q[0],q[1])>.1)){const L_=dist(a,b),f=(s,e,y0,y1,g,c)=>prisma(faixa(a,b,s,e,g),y0,y(y1),c);if(t==='k'){for(const[p,q]of[[0,.05],[L_-.05,L_]])f(p,q,.02,2.1,.04,ALU);for(const Y of[.02,.88,2.05])if(Y<h)f(0,L_,Y,Y+.05,.04,ALU);continue}
   f(0,L_,.01,2.03,.036,t?[.88,.80,.64]:[.92,.89,.82]);if(t&&L_>.3)for(let k=0;k<4;k++)if(.14+k*.47<h)f(.1,L_-.1,.14+k*.47,.52+k*.47,.044,[.95,.93,.87]);f(L_-.09,L_-.05,.98,1.02,.13,[.45,.44,.42])}
- const vs=folhas(h),o=new Float32Array(buf);buf=[];for(const p of vs)prisma(p,.09,y(2.07),[.62,.80,.88]);mPV.set(new Float32Array(buf));buf=sv;return o}
+ if(h>2.05)prisma(faixa([.02,CZ],[2.16,CZ],0,2.14,.035),2.04,2.09,ALU);const vs=folhas(h),o=new Float32Array(buf);buf=[];for(const p of vs)prisma(p,.09,y(2.07),[.62,.80,.88]);mPV.set(new Float32Array(buf));buf=sv;return o}
 for(const[a,b,ab=[]]of PAR){const l=dist(a,b),d=[(b[0]-a[0])/l,(b[1]-a[1])/l];for(const o of ab)if(!o.y0&&o.t!=='n'&&o.t!=='v')VAOS.push([go(a,d,o.a),go(a,d,o.b)])}
 const dPS=(p,a,b)=>{const l=dist(a,b),d=[(b[0]-a[0])/l,(b[1]-a[1])/l],s=Math.max(0,Math.min(l,(p[0]-a[0])*d[0]+(p[1]-a[1])*d[1]));return dist(p,go(a,d,s))};
 /* portas de batente rodam na dobradica; a do corredor para o hall e de correr (embutida); a da sala para o terraco e de vidro, de correr */
+const CZ=.548;
 const PORTA=(()=>{const so=SOL.filter(s=>s.porta),L=[];FOL.forEach((f,i)=>{if(f[2]==='a')return;const h=f[0],Lg=dist(h,f[1]),u=[(f[1][0]-h[0])/Lg,(f[1][1]-h[1])/Lg];let m=null;
  for(const c of[[-u[1],u[0]],[u[1],-u[0]]]){const q=go(h,c,Lg/2);for(const v of VAOS){const e=dPS(q,v[0],v[1]);if(!m||e<m.e)m={e,v}}}
  const fe=dist(h,m.v[0])>dist(h,m.v[1])?m.v[0]:m.v[1],cd=[(fe[0]-h[0])/dist(h,fe),(fe[1]-h[1])/dist(h,fe)],th=Math.atan2(u[0]*cd[1]-u[1]*cd[0],u[0]*cd[0]+u[1]*cd[1]),s=so[i];s.choque='madeira';
  L.push({a:0,alvo:0,mid:go(h,cd,Lg/2),nome:'a porta',ap(e){const g=th*e,c=Math.cos(g),s2=Math.sin(g),d=[u[0]*c-u[1]*s2,u[0]*s2+u[1]*c];f[1]=go(h,d,Lg);s.p=faixa(h,f[1],0,Lg,.04);s.porta=e<.5}})});
- {/* corredor -> hall: recolhe para dentro da parede, do lado da sala */const i=FOL.findIndex(f=>f[2]==='a'),f=FOL[i],s=so[i],d=[(E[0]-P[0])/dist(P,E),(E[1]-P[1])/dist(P,E)],a0=go(P,d,.22);f[0]=a0;s.porta=false;s.choque='madeira';
-  L.push({a:0,alvo:0,mid:go(P,d,.66),nome:'a porta de correr',ap(e){const l=.88*e;f[1]=go(a0,d,Math.max(l,.001));s.p=l>.03?faixa(a0,f[1],0,l,.04):[[0,0],[0,0],[0,0]]}})}
+ {/* corredor -> hall: de correr, a vista, numa calha encostada a parede do hall; aberta fica a frente dessa parede, como no video */const i=FOL.findIndex(f=>f[2]==='a'),f=FOL[i],s=so[i];s.porta=false;s.choque='madeira';
+  const pc={a:0,alvo:0,mid:[.58,CZ],nome:'a porta de correr',ap(e){const x0=1.08-e;f[0]=[x0+1,CZ];f[1]=[x0,CZ];s.p=faixa(f[0],f[1],0,1,.04)}};pc.ap(0);L.push(pc)}
  {/* sala -> terraco: duas folhas de vidro; a de dentro corre por tras da de fora */const q=.10,fx={p:lado(C,B2,.45,1.40,q+.045,.005-q),y0:0,y1:2.15,choque:'vidro'},mv={p:null,y0:0,y1:2.15,choque:'vidro'};SOL.push(fx,mv);
   const pv={a:1,alvo:1,mid:go(C,[(B2[0]-C[0])/Bc,(B2[1]-C[1])/Bc],1.35),nome:'a porta de vidro',s:1.30,ap(e){this.s=1.30-.84*(1-e);mv.p=lado(C,B2,this.s,this.s+.95,q+.005,.045-q)}};pv.ap(1);L.push(pv);VIDRO=pv}
  return L})();
