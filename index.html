@@ -298,20 +298,13 @@ else{float g=0.,ao=1.;if(M<1.5){vec4 t=texture(P,K.xy);c=lin(t.rgb);g=1.-t.a;ao=
 let CARA=null,obra=null;
 /* estampa da t-shirt: le-se direita no espelho */
 function estampa(){const k=document.createElement('canvas');k.width=k.height=512;const g=k.getContext('2d'),TI='#1b2430',f=(c,l,d)=>{d();if(c){g.fillStyle=c;g.fill()}if(l){g.lineWidth=l;g.strokeStyle=TI;g.stroke()}},P=s=>()=>{g.beginPath();s()};g.lineJoin=g.lineCap='round';
- f('#f3c53c',0,P(()=>g.arc(256,205,178,0,7)));
- g.save();g.translate(256,212);g.rotate(-.16);
- f('#5b88a6',8,P(()=>{g.moveTo(-150,0);g.lineTo(-222,-62);g.quadraticCurveTo(-196,0,-222,62);g.closePath()}));
- f('#5b88a6',8,P(()=>{g.moveTo(-40,-62);g.quadraticCurveTo(-10,-118,52,-104);g.lineTo(44,-60);g.closePath()}));
- f('#c9dbe4',9,P(()=>{g.moveTo(-160,0);g.bezierCurveTo(-90,-92,110,-104,205,-6);g.bezierCurveTo(120,92,-80,88,-160,0)}));
- f('#4f7d9c',0,P(()=>{g.moveTo(-150,-6);g.bezierCurveTo(-88,-86,108,-98,192,-16);g.bezierCurveTo(110,-46,-70,-42,-150,-6)}));
- g.fillStyle='#35596f';for(let i=0;i<6;i++){g.beginPath();g.arc(-92+i*30,-8-Math.sin(i*.6)*5,6,0,7);g.fill()}
- f(null,6,P(()=>g.arc(70,0,58,-.9,.9)));
- f('#5b88a6',7,P(()=>{g.moveTo(10,34);g.quadraticCurveTo(-26,60,-32,92);g.quadraticCurveTo(14,84,40,44);g.closePath()}));
- f('#111820',6,P(()=>g.roundRect(112,-46,58,34,12)));f('#111820',6,P(()=>g.roundRect(178,-40,26,28,9)));f(null,7,P(()=>{g.moveTo(112,-36);g.lineTo(66,-46)}));g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.moveTo(124,-26);g.lineTo(138,-38);g.stroke();
- f('#3a241a',4,P(()=>{g.moveTo(166,6);g.bezierCurveTo(140,-8,122,12,104,8);g.bezierCurveTo(116,34,150,32,168,16);g.bezierCurveTo(180,30,204,26,214,8);g.bezierCurveTo(196,8,186,-6,166,6)}));f(null,5,P(()=>{g.moveTo(150,38);g.quadraticCurveTo(166,44,180,32)}));
- g.restore();
- g.save();g.translate(250,338);g.rotate(-.16);f('#d9432f',8,P(()=>{g.moveTo(-168,-26);g.quadraticCurveTo(-140,2,-112,2);g.lineTo(112,2);g.quadraticCurveTo(140,2,168,-26);g.lineTo(176,-14);g.quadraticCurveTo(146,20,114,20);g.lineTo(-114,20);g.quadraticCurveTo(-146,20,-176,-14);g.closePath()}));for(const x of[-88,88]){f('#fff3d6',8,P(()=>g.arc(x,38,20,0,7)));f(TI,0,P(()=>g.arc(x,38,6,0,7)))}g.restore();
- g.textAlign='center';g.font='900 45px "Arial Black",Impact,"DejaVu Sans",sans-serif';g.lineWidth=0;g.fillStyle='#fff3d6';g.fillText('SÓ EXISTO',256,444,440);g.fillText('NO ESPELHO',256,494,440);
+ /* caveira ao estilo emoji */
+ const cr=g.createRadialGradient(215,95,20,256,160,190);cr.addColorStop(0,'#ffffff');cr.addColorStop(.6,'#eceff2');cr.addColorStop(1,'#b9c2cb');
+ f(cr,7,P(()=>{g.moveTo(256,14);g.bezierCurveTo(362,14,404,84,398,158);g.bezierCurveTo(395,200,372,216,346,226);g.lineTo(342,272);g.quadraticCurveTo(340,296,316,296);g.lineTo(196,296);g.quadraticCurveTo(172,296,170,272);g.lineTo(166,226);g.bezierCurveTo(140,216,117,200,114,158);g.bezierCurveTo(108,84,150,14,256,14);g.closePath()}));
+ for(const s of[-1,1])f('#20262e',0,P(()=>g.ellipse(256+s*62,150,43,47,s*.18,0,7)));
+ f('#20262e',0,P(()=>{g.moveTo(256,190);g.quadraticCurveTo(232,222,240,230);g.quadraticCurveTo(250,234,256,222);g.quadraticCurveTo(262,234,272,230);g.quadraticCurveTo(280,222,256,190)}));
+ for(const x of[-42,-14,14,42])f(null,7,P(()=>{g.moveTo(256+x,254);g.lineTo(256+x,292)}));
+ g.textAlign='center';g.fillStyle='#fff3d6';const F='"Arial Black",Impact,"DejaVu Sans",sans-serif';for(const[s,y,k]of[['SÓ EXISTO NO ESPELHO,',350,42],['ESTOU AQUI PRESO',398,42]]){g.font='900 '+k+'px '+F;g.fillText(s,256,y,500)}g.fillStyle='#ff5a47';g.font='900 86px '+F;g.fillText('SOCORRO!',256,482,500);
  const x=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.activeTexture(gl.TEXTURE0);return x}
 function*esculpe(){let sem=7;const al=()=>{sem=(sem*1664525+1013904223)>>>0;return sem/4294967296},gs=(x,s)=>Math.exp(-x*x/(s*s)),ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
  const curvaT=(T,s,k)=>{const n=T.length-1,x=Math.max(0,Math.min(n-1e-6,s)),i=Math.floor(x),f=x-i,g=j=>T[Math.max(0,Math.min(n,j))][k],a=g(i),b=g(i+1),m=(b-g(i-1))/2,q=(g(i+2)-a)/2,f2=f*f,f3=f2*f;return(2*f3-3*f2+1)*a+(f3-2*f2+f)*m+(3*f2-2*f3)*b+(f3-f2)*q};
@@ -470,7 +463,7 @@ function escolhe(i){sel=i;sujoM=true;$('#sel').classList.toggle('on',!!i);if(i)p
 function painel(){const i=sel;$('#snome').textContent=TIPOS[i.t][0];$('#mw').value=Math.round(i.w*100);$('#md').value=Math.round(i.d*100);$('#mh').value=Math.round(i.h*100);const g=((Math.round(i.r*180/Math.PI)%360)+360)%360;$('#rot').value=g;$('#rotv').textContent=g+'°';aviso()}
 const DICAS={orb:'Arrasta para rodar, botão direito para deslocar, roda do rato para aproximar. Clica num móvel e arrasta-o.',topo:'Arrasta para deslocar, roda do rato para aproximar. Clica num móvel e arrasta-o.',andar:'Clica na casa para olhar com o rato. Anda com W A S D ou com as setas. G para grafitar.'};
 function dicas(){$('#dica').textContent=(preso()&&dicaG())||(preso()?'Mexe o rato para olhar. Anda com W A S D ou com as setas. G para grafitar, Esc para soltar o rato.':graf?'Clica na casa para pegares na lata. No telemóvel, usa o botão Pintar.':DICAS[vista])}
-function mudaVista(v){vista=v;if(v==='andar')preparaCara();if(v==='andar')preparaCara();sujoC=true;tA=performance.now();$$('#vistas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#setas').style.display=v==='andar'?'grid':'none';$('#bpar').disabled=v==='andar';if(v==='andar')escolhe(null);else if(preso())document.exitPointerLock();modoG(graf)}
+function mudaVista(v){vista=v;if(v==='andar')preparaCara();if(v==='andar')preparaCara();if(v==='andar')preparaCara();sujoC=true;tA=performance.now();$$('#vistas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#setas').style.display=v==='andar'?'grid':'none';$('#bpar').disabled=v==='andar';if(v==='andar')escolhe(null);else if(preso())document.exitPointerLock();modoG(graf)}
 $$('#vistas button').forEach(b=>b.onclick=e=>{mudaVista(b.dataset.v);if(b.dataset.v==='andar'&&e.pointerType!=='touch'){b.blur();prende()}});
 $('#bpar').onclick=e=>{cheias=!cheias;e.target.setAttribute('aria-pressed',cheias);sujoC=true;pinta()};$('#bnom').onclick=e=>{nomes=!nomes;e.target.setAttribute('aria-pressed',nomes);pinta()};
 NOMES.forEach(([n])=>{const s=document.createElement('span');s.textContent=n;$('#nomes').append(s)});
