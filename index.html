@@ -5,7 +5,10 @@
 <style>
 :root{--tinta:#20262b;--suave:#667078;--linha:#dcdfe0;--fundo:#fff;--acento:#9c3b22}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:14px/1.4 system-ui,"Segoe UI",Ubuntu,sans-serif;color:var(--tinta)}
-body{display:grid;grid-template-columns:304px 1fr}
+body{display:grid;grid-template-columns:304px minmax(0,1fr) 316px}body.se{grid-template-columns:0 minmax(0,1fr) 316px}body.sd{grid-template-columns:304px minmax(0,1fr) 0}body.se.sd{grid-template-columns:0 minmax(0,1fr) 0}.se #lado,.sd #lista{display:none!important}#lado{grid-column:1}#palco{grid-column:2}#lista{grid-column:3;border-left:1px solid var(--linha);background:var(--fundo);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.aba{position:absolute;top:12px;z-index:2;font-weight:600}#abae{left:12px}#abad{right:12px}
+#lista progress{width:100%;height:8px;accent-color:var(--acento);display:block;margin-top:6px}#lgr section{margin-bottom:14px}#lgr h2{display:flex;justify-content:space-between;margin-bottom:3px}#lgr .it{display:flex;align-items:flex-start;border-radius:6px}#lgr .it:hover{background:#f3f4f4}#lgr label{flex:1;display:flex;gap:9px;padding:5px 4px;cursor:pointer;overflow-wrap:anywhere;min-width:0}#lgr input{width:17px;height:17px;margin:1px 0 0;flex:none;accent-color:var(--acento)}#lgr .ok span{color:var(--suave);text-decoration:line-through}#lgr .it button{border:0;background:none;color:var(--suave);padding:4px 9px;font-size:15px}#lgr .it button:hover{color:#a3231b}
+#lnova{display:grid;grid-template-columns:1fr auto;gap:6px}#lnova input,#lnova select,#llink{min-width:0;width:100%;border:1px solid var(--linha);border-radius:6px;padding:7px 8px;background:#fff}#lnova input{grid-column:1/3}#lmsg{font-size:12.5px;color:var(--suave);min-height:17px}
 #lado{border-right:1px solid var(--linha);background:var(--fundo);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px}
 h1{font-size:19px;margin:0}h2{font-size:13px;margin:0 0 7px;color:var(--suave);font-weight:600}
 #palco{position:relative;overflow:hidden;background:#dfe7ea}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -23,12 +26,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #nomes span{position:absolute;transform:translate(-50%,-50%);background:#ffffffdd;padding:2px 7px;border-radius:5px;font-size:12.5px;font-weight:600;pointer-events:none;white-space:nowrap}
 #dica{position:absolute;left:12px;bottom:12px;background:#ffffffe0;padding:6px 10px;border-radius:6px;font-size:12.5px;max-width:calc(100% - 24px);pointer-events:none}
 #mira.lata{background:none;border:2px solid #fff;box-shadow:0 0 0 1px #0009,inset 0 0 0 1px #0009;margin:0;transform:translate(-50%,-50%)}
-#graf{position:absolute;right:12px;top:12px;display:none;flex-direction:column;align-items:flex-end;gap:8px}#gpal{display:none;background:#ffffffe8;border-radius:8px;padding:9px;width:216px}#gpal .cs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:8px}#gpal .cs button{aspect-ratio:1;padding:0;font-size:11px;border-radius:5px;border:1px solid #0005}#gpal .cs button[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:1px}#gpal label{font-size:12.5px;display:block}#gpal input{width:100%;accent-color:var(--acento)}
+#graf{position:absolute;right:12px;top:58px;display:none;flex-direction:column;align-items:flex-end;gap:8px}#gpal{display:none;background:#ffffffe8;border-radius:8px;padding:9px;width:216px}#gpal .cs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:8px}#gpal .cs button{aspect-ratio:1;padding:0;font-size:11px;border-radius:5px;border:1px solid #0005}#gpal .cs button[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:1px}#gpal label{font-size:12.5px;display:block}#gpal input{width:100%;accent-color:var(--acento)}
 #lata{position:absolute;right:21%;bottom:-24px;width:112px;display:none;pointer-events:none;transform:rotate(-9deg);filter:drop-shadow(0 6px 8px #0006)}#lata.on{animation:treme .09s infinite alternate}@keyframes treme{to{transform:rotate(-8deg) translateY(-3px)}}@media(prefers-reduced-motion:reduce){#lata.on{animation:none}}
 #mira{display:none;position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0008;pointer-events:none}
 #setas{position:absolute;right:16px;bottom:16px;display:none;grid-template-columns:repeat(3,46px);gap:5px}#setas button{height:46px;padding:0;font-size:18px;touch-action:none;user-select:none}
 .nota{font-size:12.5px;color:var(--suave);margin:0}
-@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:56% 44%}#palco{grid-row:1}#lado{grid-row:2;border-right:0;border-top:1px solid var(--linha)}}
+@media(max-width:760px){body,body.se,body.sd,body.se.sd{grid-template-columns:minmax(0,1fr);grid-template-rows:52% 48%}body.se.sd{grid-template-rows:100% 0}#palco{grid-row:1;grid-column:1}#lado,#lista{grid-row:2;grid-column:1;border:0;border-top:1px solid var(--linha)}}
 </style></head><body>
 <div id="lado">
  <h1>Casa 3D</h1>
@@ -42,10 +45,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  <div><h2>Adicionar móvel (largura × fundo × altura, cm)</h2><div id="cat"></div></div>
  <p class="nota">Paredes tiradas da planta. Alturas, cozinha, casa de banho, estantes e portas foram postas a olho pelo vídeo: mede antes de comprar à justa.</p>
 </div>
-<div id="palco"><canvas id="c"></canvas><div id="nomes"></div><div id="dica"></div><div id="mira"></div>
+<div id="palco"><canvas id="c"></canvas><button class="aba" id="abae" aria-controls="lado">Móveis</button><button class="aba" id="abad" aria-controls="lista">Lista</button><div id="nomes"></div><div id="dica"></div><div id="mira"></div>
 <svg id="lata" viewBox="0 0 100 210" aria-hidden="true"><rect x="38" y="6" width="24" height="20" rx="4" fill="#f2f2f0"/><circle cx="42" cy="14" r="3" fill="#333"/><path d="M24 50Q26 26 50 26T76 50Z" fill="#b9bdc0"/><rect x="18" y="50" width="64" height="165" rx="5" fill="#d9dcde"/><rect id="lcor" x="18" y="66" width="64" height="112" fill="#e5262b"/><rect x="26" y="50" width="8" height="165" fill="#fff" opacity=".45"/><rect x="70" y="50" width="12" height="165" fill="#000" opacity=".16"/></svg>
 <div id="graf"><button id="bgraf" aria-pressed="false">Grafitar (G)</button><div id="gpal"><div class="cs"></div><label>Tamanho (roda do rato)<input id="gtam" type="range" min="2" max="25" value="7"></label><div class="g2" style="margin-top:6px"><button id="gdes">Desfazer (Z)</button><button id="glim">Limpar tudo</button><button id="gsom" aria-pressed="true">Som</button><button id="gspray">Pintar</button></div></div></div>
 <div id="setas"><i></i><button data-k="w" aria-label="Avançar">↑</button><i></i><button data-k="a" aria-label="Esquerda">←</button><button data-k="s" aria-label="Recuar">↓</button><button data-k="d" aria-label="Direita">→</button></div></div>
+<div id="lista"><div><h1>Lista da casa</h1><p class="nota" id="lcont" role="status" style="margin-top:4px"></p><progress id="lprog" aria-label="Coisas que já temos"></progress></div>
+ <div class="g3" id="lfil" style="margin:0"><button data-f="falta">Falta</button><button data-f="temos">Já temos</button><button data-f="tudo">Tudo</button></div>
+ <form id="lnova"><input id="lnome" maxlength="80" placeholder="Acrescentar uma coisa" aria-label="Nome da coisa a acrescentar"><select id="londe" aria-label="Divisão"></select><button>Juntar</button></form>
+ <div id="lmsg" role="status"></div><div id="lgr"></div>
+ <div><button id="lpart" style="width:100%">Copiar link com a lista</button><input id="llink" readonly hidden aria-label="Link com a lista" style="margin-top:6px"><p class="nota" style="margin-top:7px">A lista fica neste browser. Para a outra pessoa ficar com as tuas mudanças, manda-lhe o link: ao abrir, as duas listas juntam-se e fica a alteração mais recente de cada coisa.</p></div>
+</div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -323,8 +332,48 @@ $$('[data-p]').forEach(b=>b.onclick=()=>{marca();poe(preset(+b.dataset.p))});
 const desfaz=()=>{const h=hist.pop();if(h)poe(JSON.parse(h))};$('#bundo').onclick=desfaz;
 const baixa=(u,n)=>{const a=document.createElement('a');a.href=u;a.download=n;a.click()};
 $('#bfoto').onclick=()=>{desenha();baixa(cv.toDataURL('image/png'),'casa-3d.png')};
-$('#bsave').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({itens,grafitis:man})],{type:'application/json'}));baixa(u,'disposicao-casa.json');setTimeout(()=>URL.revokeObjectURL(u),2000)};
-$('#bload').onclick=()=>$('#fich').click();$('#fich').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text()),a=Array.isArray(j)?j:j&&j.itens;if(!Array.isArray(a))throw 0;marca();poe(a);if(!Array.isArray(j)){lerG(j.grafitis);guardaG()}}catch(_){$('#dica').textContent='Esse ficheiro não é uma disposição guardada aqui.'}};
+$('#bsave').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({itens,grafitis:man,lista:lista.filter(i=>i.t)})],{type:'application/json'}));baixa(u,'disposicao-casa.json');setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('#bload').onclick=()=>$('#fich').click();$('#fich').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text()),a=Array.isArray(j)?j:j&&j.itens;if(!Array.isArray(a))throw 0;marca();poe(a);if(!Array.isArray(j)){lerG(j.grafitis);guardaG();if(ljunta(j.lista)){lguarda();lmostra()}}}catch(_){$('#dica').textContent='Esse ficheiro não é uma disposição guardada aqui.'}};
+/* ---------- lista da casa ---------- */
+const LCH='casa3d-lista-v1',LDIV=['Quartos','Sala','Cozinha','Casa de banho','Limpeza e roupa','Clima e segurança','Trabalho','Ferramentas e luz','Terraço e entrada'];
+/* [id, nome, divisao, ja temos]. Nao mudar os ids: e por eles que as listas se juntam */
+const LBASE=[['cama1','Uma cama',0,1],['cama2','A outra cama, com estrado',0],['colchao','Colchão novo',0],['protcol','Protetor de colchão',0],['edredao','Edredão, 2 capas e 2 almofadas',0],['lencois','2 jogos de lençóis por cama',0],['roupeiro','Roupeiro ou arara',0],['candq','Candeeiros dos quartos',0],['cortq','Cortinas ou blackout',0],['mesinha','Mesas de cabeceira',0],['cabides','Cabides',0],['espelho','Espelho de corpo inteiro',0],
+['sofa','Sofá',1],['mesa','Mesa e cadeiras',1],['cands','Candeeiro de pé',1],['centro','Mesa de centro',1],['tapete','Tapete',1],
+['fogao','Fogão e forno',2,1],['frigo','Frigorífico',2],['micro','Micro-ondas',2],['chaleira','Chaleira',2],['torrad','Torradeira',2],['frigid','Frigideiras',2],['tachos','Tachos com tampa',2],['facas','Facas e tábuas de cortar',2],['loica','Pratos, talheres, copos e canecas',2],['utens','Espátula, concha, ralador, abre-latas…',2],['caixas','Caixas herméticas',2],['escorr','Escorredor de loiça',2],['forno','Tabuleiro de forno e pyrex',2],['panosc','Panos, esponjas e detergente',2],['lixo','Balde do lixo com separação',2],
+['toalhas','Toalhas: 2 de banho e 1 de mãos cada',3],['tapwc','Tapete antiderrapante',3],['escova','Escova da sanita e balde com tampa',3],['desent','Desentupidor',3],['papel','Papel higiénico',3],['portaesc','Porta-escovas',3],
+['maqroupa','Máquina de lavar roupa',4],['vassoura','Vassoura e pá, esfregona e balde',4],['produtos','Panos e produtos de limpeza',4],['estendal','Estendal e molas',4],['cesto','Cestos da roupa suja',4],['aspir','Aspirador',4],['ferro','Ferro e tábua, ou vaporizador',4],
+['termo','Termoacumulador',5,1],['aquec','Aquecedores',5],['humid','Desumidificador ou absorvedores',5],['fumo','Detetor de fumo',5],['socorros','Kit de primeiros socorros',5],
+['secret','2 secretárias',6,1],['cadeiras','2 cadeiras de escritório',6],['candt','Candeeiros de secretária',6],
+['ferram','Chaves de fendas, martelo, alicate, fita métrica',7],['extens','Extensões e fichas triplas',7],['lampadas','Lâmpadas de reserva',7],
+['sapat','Sapateira e bengaleiro',8],['mesat','Mesa e cadeiras para o terraço',8]];
+let lista=[],lfil='falta';/* {id,n,g,ok,t: quando mudou (0 = de origem),x: apagada} */
+const lbase=()=>LBASE.map(([id,n,g,ok])=>({id,n,g,ok:ok?1:0,t:0,x:0}));
+const lval=i=>i&&typeof i.id==='string'&&/^[a-z0-9]{1,24}$/.test(i.id)&&typeof i.n==='string'&&i.n.trim()&&LDIV[i.g]&&Number.isFinite(i.t)&&i.t>=0?{id:i.id,n:i.n.trim().slice(0,80),g:i.g,ok:i.ok?1:0,t:Math.min(i.t,Date.now()),x:i.x?1:0}:null;
+/* junta outra lista a esta: por cada coisa fica a alteracao mais recente */
+function ljunta(a){let k=0;if(!Array.isArray(a))return 0;for(const b of a.slice(0,600).map(lval)){if(!b)continue;const i=lista.findIndex(v=>v.id===b.id);if(i<0){lista.push(b);k++}else if(b.t>lista[i].t){lista[i]=b;k++}}return k}
+const lguarda=()=>{try{localStorage.setItem(LCH,JSON.stringify(lista.filter(i=>i.t)))}catch(e){$('#lmsg').textContent='Este browser não deixou guardar a lista.'}};
+let ldes=null;function lmuda(i,o,msg,volta){const a={...i};Object.assign(i,o,{t:Math.max(Date.now(),i.t+1)});lguarda();lmostra();const m=$('#lmsg');m.textContent=msg+' ';if(volta){const b=document.createElement('button');b.textContent='Anular';b.style.cssText='padding:1px 8px;font-size:12.5px';b.onclick=()=>{lmuda(i,{ok:a.ok,x:a.x},'Anulado.')};m.append(b)}}
+function lmostra(){const v=lista.filter(i=>!i.x),ok=v.filter(i=>i.ok).length;$('#lcont').textContent=v.length-ok?`Falta${v.length-ok===1?'':'m'} ${v.length-ok} de ${v.length}. Já temos ${ok}.`:'Já temos tudo!';$('#lprog').max=v.length||1;$('#lprog').value=ok;$$('#lfil button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===lfil));
+ const c=$('#lgr');c.replaceChildren();LDIV.forEach((nome,g)=>{const d=v.filter(i=>i.g===g),q=d.filter(i=>lfil==='tudo'||(lfil==='temos')===!!i.ok);if(!q.length)return;const s=document.createElement('section'),h=document.createElement('h2'),e=document.createElement('span');h.append(nome);e.textContent=d.filter(i=>i.ok).length+' de '+d.length;h.append(e);s.append(h);
+  for(const i of q){const l=document.createElement('div'),b=document.createElement('label'),k=document.createElement('input'),n=document.createElement('span'),x=document.createElement('button');l.className='it'+(i.ok?' ok':'');k.type='checkbox';k.checked=!!i.ok;k.onchange=()=>lmuda(i,{ok:k.checked?1:0},(k.checked?'Já temos: ':'Ainda falta: ')+i.n+'.',true);n.textContent=i.n;b.append(k,n);x.textContent='×';x.title='Tirar da lista';x.setAttribute('aria-label','Tirar da lista: '+i.n);x.onclick=()=>lmuda(i,{x:1},'Saiu da lista: '+i.n+'.',true);l.append(b,x);s.append(l)}c.append(s)});
+ if(!c.children.length){const p=document.createElement('p');p.className='nota';p.textContent=lfil==='temos'?'Ainda não há nada marcado.':'Não falta nada.';c.append(p)}}
+LDIV.forEach((n,g)=>$('#londe').add(new Option(n,g)));$$('#lfil button').forEach(b=>b.onclick=()=>{lfil=b.dataset.f;lmostra()});
+$('#lnova').onsubmit=e=>{e.preventDefault();const n=$('#lnome').value.trim();if(!n)return $('#lnome').focus();const g=+$('#londe').value,j=lista.find(i=>!i.x&&i.n.toLowerCase()===n.toLowerCase());if(j){$('#lmsg').textContent='Isso já está na lista, em '+LDIV[j.g]+'.';return}lista.push({id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),n,g,ok:0,t:Date.now(),x:0});$('#lnome').value='';if(lfil==='temos')lfil='falta';lguarda();lmostra();$('#lmsg').textContent='Acrescentado: '+n+'.'};
+const SITE='https://joaorespeitabarbosa.github.io/casa-3d/';
+function lcod(){const t=new TextEncoder().encode(JSON.stringify(lista.filter(i=>i.t).map(i=>[i.id,i.n,i.g,i.ok,i.t,i.x])));let b='';for(const c of t)b+=String.fromCharCode(c);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+const ldesc=c=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)))).map(([id,n,g,ok,t,x])=>({id,n,g,ok,t,x}));
+$('#lpart').onclick=async()=>{const u=SITE+'#lista='+lcod(),l=$('#llink');try{await navigator.clipboard.writeText(u);l.hidden=true;$('#lmsg').textContent='Link copiado. Já o podes colar numa mensagem.'}catch(e){l.hidden=false;l.value=u;l.focus();l.select();$('#lmsg').textContent='Copia o link que está no fim da lista.'}};
+function lhash(){const m=/^#lista=([\w-]+)$/.exec(location.hash);if(!m)return;try{const k=ljunta(ldesc(m[1]));lguarda();lmostra();$('#lmsg').textContent=k?`Lista recebida: ${k} ${k===1?'mudança':'mudanças'}.`:'A lista recebida não trazia nada de novo.';painelLado('d',true)}catch(e){$('#lmsg').textContent='Esse link da lista está incompleto. Pede para o enviarem outra vez.'}history.replaceState(null,'',location.pathname+location.search)}
+addEventListener('hashchange',lhash);
+/* as listas noutro separador do mesmo browser */
+addEventListener('storage',e=>{if(e.key===LCH&&e.newValue)try{if(ljunta(JSON.parse(e.newValue)))lmostra()}catch(_){}});
+/* mostrar e esconder os paineis */
+const PCH='casa3d-paineis-v1',estreito=()=>innerWidth<=760;
+function painelLado(q,on){const b=document.body.classList;b.toggle('s'+q,!on);if(on&&estreito())b.add(q==='e'?'sd':'se');abas();try{localStorage.setItem(PCH,JSON.stringify([!b.contains('se'),!b.contains('sd')]))}catch(e){}pinta()}
+function abas(){for(const q of['e','d']){const on=!document.body.classList.contains('s'+q),b=$('#aba'+q);b.setAttribute('aria-expanded',on);b.textContent=(on?'Esconder ':'Mostrar ')+(q==='e'?'móveis':'lista')}}
+for(const q of['e','d'])$('#aba'+q).onclick=e=>{painelLado(q,document.body.classList.contains('s'+q));e.currentTarget.blur()};
+{let p=null;try{p=JSON.parse(localStorage.getItem(PCH))}catch(e){}const b=document.body.classList;if(Array.isArray(p)){b.toggle('se',!p[0]);b.toggle('sd',!p[1])}if(estreito()&&!b.contains('se'))b.add('sd');abas()}
+addEventListener('resize',()=>{const b=document.body.classList;if(estreito()&&!b.contains('se')&&!b.contains('sd')){b.add('sd');abas()}});
 /* olhar com o rato, como num jogo: o cursor fica preso ate carregar em Esc */
 let semPrender=!cv.requestPointerLock;const preso=()=>document.pointerLockElement===cv;
 function prende(){if(semPrender||preso())return;const falha=()=>{if(!preso()&&vista==='andar')$('#dica').textContent='Clica na casa para olhar com o rato, ou arrasta. Anda com W A S D ou com as setas.'};try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(falha)}catch(e){falha()}}
@@ -341,10 +390,11 @@ cv.onpointermove=e=>{if(preso()){pts.clear();return}const o=pts.get(e.pointerId)
  else if(vista==='topo')desl(topo,topo.r,0,dx,dy);else if(e.buttons&2||e.shiftKey)desl(orb,orb.r,orb.az,dx,dy);else{orb.az-=dx*.007;orb.el=Math.max(.12,Math.min(1.5,orb.el+dy*.007))}pinta()};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);ant=null;arr=null};
 const zoom=f=>{const c=vista==='topo'?topo:orb;c.r=Math.max(2.5,Math.min(32,c.r*f));pinta()};cv.addEventListener('wheel',e=>{e.preventDefault();if(graf)tamG(gtam*Math.exp(-e.deltaY*.0012));else if(vista!=='andar')zoom(Math.exp(e.deltaY*.001))},{passive:false});
-addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(vista==='andar'&&k==='g'&&!e.ctrlKey&&!e.metaKey&&!e.repeat)return modoG(!graf);if(graf&&k==='z'){e.preventDefault();return desfazG()}if(graf&&/^[1-8]$/.test(k))return corG(k-1);if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();return desfaz()}if(vista==='andar'){if(/^(w|a|s|d|arrow.+)$/.test(k)){e.preventDefault();if(!tec[k]){tec[k]=true;tA=performance.now()}pinta()}return}if(sel&&(k==='delete'||k==='backspace'))apaga();if(sel&&k==='r')$('#b90').click();if(sel&&k==='e')$('#benc').click();if(k==='escape')escolhe(null)});
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)&&!(vista==='andar'&&e.target.type==='checkbox'))return;const k=e.key.toLowerCase();if(vista==='andar'&&k==='g'&&!e.ctrlKey&&!e.metaKey&&!e.repeat)return modoG(!graf);if(graf&&k==='z'){e.preventDefault();return desfazG()}if(graf&&/^[1-8]$/.test(k))return corG(k-1);if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();return desfaz()}if(vista==='andar'){if(/^(w|a|s|d|arrow.+)$/.test(k)){e.preventDefault();if(!tec[k]){tec[k]=true;tA=performance.now()}pinta()}return}if(sel&&(k==='delete'||k==='backspace'))apaga();if(sel&&k==='r')$('#b90').click();if(sel&&k==='e')$('#benc').click();if(k==='escape')escolhe(null)});
 addEventListener('keyup',e=>{delete tec[e.key.toLowerCase()]});addEventListener('blur',()=>{for(const k in tec)delete tec[k]});
 $$('#setas button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();tec[b.dataset.k]=true;tA=performance.now();pinta()};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{delete tec[b.dataset.k]}});
 new ResizeObserver(pinta).observe(cv);
 let ini=null;try{ini=JSON.parse(localStorage.getItem(CH))}catch(e){}
 corG(2);poe(Array.isArray(ini)?ini:preset(1));mudaVista('orb');try{const g=JSON.parse(localStorage.getItem(GCH));if(g&&g.length)lerG(g)}catch(e){}
+lista=lbase();try{ljunta(JSON.parse(localStorage.getItem(LCH)))}catch(e){}lmostra();lhash();
 </script></body></html>
